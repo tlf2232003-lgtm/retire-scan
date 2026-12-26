@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>RetireScan — Offline Scanner for Jan 2027 AI Model Deprecations &amp; Price Changes</title>
+  <meta name="description" content="Scan repos, folders, ZIPs, LiteLLM configs, and n8n JSONs 100% offline for Jan 2027 AI changes: Gemini Flash intro pricing end (Jan 1), OpenAI TTS &amp; GPT-4o/4.1 retirements (Jan 6 &amp; 14), and Claude Opus 4.5 API retirement (Jan 22).">
+  <link rel="canonical" href="https://tlf2232003-lgtm.github.io/retire-scan/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RetireScan — Offline Jan 2027 AI Model Shutdown &amp; Price-Hike Scanner">
+  <meta property="og:description" content="100% offline (CSP connect-src 'none'). Drop folders, ZIPs, n8n JSON &amp; LiteLLM configs to find hardcoded Gemini Flash, OpenAI TTS/gpt-4o/4.1 &amp; Claude Opus 4.5 refs with line numbers and patch diffs.">
+  <meta property="og:url" content="https://tlf2232003-lgtm.github.io/retire-scan/">
+  <meta property="og:image" content="https://tlf2232003-lgtm.github.io/retire-scan/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RetireScan — Offline Jan 2027 LLM Deprecation &amp; Pricing Scanner">
+  <meta name="twitter:description" content="Drop your repo folder or n8n JSON locally to catch Jan 1 Gemini Flash 2x pricing, Jan 6 OpenAI TTS Realtime shift, Jan 14 gpt-4o/4.1 shutdown &amp; Jan 22 Claude Opus 4.5 API retirement.">
+  <meta name="twitter:image" content="https://tlf2232003-lgtm.github.io/retire-scan/assets/og-image.png">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RetireScan",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser (100% Offline)",
+    "description": "100% offline folder, ZIP, n8n JSON, and LiteLLM config scanner for January 2027 AI model deprecations and price changes across Google Gemini, OpenAI, and Anthropic.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Question",
+        "name": "Are Gemini 3.6/3.7/3.8 Flash shutting down on January 1, 2027?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No—January 1, 2027 is the end of introductory pricing, not a shutdown. Paid rates double from $0.75/$3.75 to $1.50/$7.50 per 1M input/output tokens."
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Question",
+        "name": "Can I just swap tts-1 to gpt-realtime-2.1-mini on /v1/audio/speech?",
+        "acceptedAnswer": {
+          "@context": "Answer",
+          "text": "No. OpenAI deprecates tts-1, tts-1-hd, and gpt-4o-mini-tts on January 6, 2027, and notes that gpt-realtime-2.1-mini does not run on /v1/audio/speech—you must migrate to the Realtime API."
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Question",
+        "name": "When does claude-opus-4-5-20251101 retire?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It retires on the Claude API on January 22, 2027, and on Amazon Bedrock on May 23, 2027."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">RetireScan</span>
+        <span class="pill pill-safe">CSP: connect-src 'none'</span>
+      </div>
+      <div class="countdown-pill" id="countdown-pill">Next Cutoff Jan 1, 2027: calculating...</div>
+      <nav class="nav">
+        <a href="#timeline">Jan 2027 Dates</a>
+        <a href="#workspace">Scanner</a>
+        <a href="#pro">Pro ($19)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div id="timeline" class="timeline-strip">
+        <div class="tl-chip tl-warn"><strong>Jan 1</strong> Gemini 3.6/3.7/3.8 Flash 2&times; price ($0.75/$3.75 &rarr; $1.50/$7.50)</div>
+        <div class="tl-chip tl-danger"><strong>Jan 6</strong> OpenAI TTS shutdown (Realtime API required)</div>
+        <div class="tl-chip tl-danger"><strong>Jan 14</strong> OpenAI <code>gpt-4o</code>/<code>4.1</code> &rarr; <code>gpt-6-luna</code></div>
+        <div class="tl-chip tl-danger"><strong>Jan 22</strong> Claude Opus 4.5 API (Bedrock: May 23)</div>
+      </div>
+
+      <h1>Scan Your Codebase Offline for January 2027 AI Model Changes</h1>
+      <p class="hero-sub">Go beyond single-file paste checkers: drop a full repository folder, <code>.zip</code>, n8n workflow JSON, or LiteLLM YAML locally. Pinpoint exact file &amp; line numbers across OpenAI, Google Gemini, and Anthropic, catch breaking <code>/v1/audio/speech</code> TTS calls, and generate clean patch diffs.</p>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop repo folder, ZIP, or config files here">
+        <input id="file-input" type="file" multiple accept=".zip,.json,.yaml,.yml,.env,.py,.js,.ts,.tsx,.jsx,.go,.rb,.md,.txt,.toml" hidden>
+        <input id="folder-input" type="file" webkitdirectory directory multiple hidden>
+        <div class="dropzone-icon" aria-hidden="true">100% LOCAL &bull; ZERO CODE UPLOADS</div>
+        <div class="dropzone-title">Drop a folder, <code>.zip</code>, n8n JSON, LiteLLM YAML, or code files here</div>
+        <div class="dropzone-hint">Ignores <code>node_modules</code> &amp; <code>.git</code> automatically &bull; Works with Wi-Fi turned off</div>
+        <div class="dropzone-actions">
+          <button id="btn-folder" type="button" class="btn btn-primary">Select Repo Folder</button>
+          <button id="btn-browse" type="button" class="btn btn-secondary">Choose File(s) / ZIP</button>
+          <button id="btn-sample" type="button" class="btn btn-secondary">Load Sample Multi-Provider Repo</button>
+          <button id="btn-clear" type="button" class="btn btn-ghost hidden">Clear Data</button>
+        </div>
+        <div id="status-line" class="status-line">Ready. Nothing leaves your browser.</div>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-item"><strong>3 Providers, Exact Dates</strong><span>Distinguishes Gemini intro-price end (not shutdown) &amp; Claude API vs. Bedrock dates.</span></div>
+        <div class="trust-item"><strong>TTS Endpoint Catch</strong><span>Flags <code>/v1/audio/speech</code> calls that cannot simply swap to <code>gpt-realtime-2.1-mini</code>.</span></div>
+        <div class="trust-item"><strong>Actionable Patches (Pro)</strong><span>Exports unified <code>.patch</code> diffs, updated n8n JSONs &amp; executive audit reports.</span></div>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace hidden">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Files Scanned</span>
+          <strong id="kpi-files" class="kpi-value">0</strong>
+          <span id="kpi-hits-files" class="kpi-sub">0 impacted</span>
+        </div>
+        <div id="kpi-shutdown-card" class="kpi-card">
+          <span class="kpi-label">Shutdown Hits</span>
+          <strong id="kpi-shutdowns" class="kpi-value">0</strong>
+          <span class="kpi-sub">OpenAI / Anthropic</span>
+        </div>
+        <div id="kpi-price-card" class="kpi-card">
+          <span class="kpi-label">2&times; Price Hike Hits</span>
+          <strong id="kpi-prices" class="kpi-value">0</strong>
+          <span class="kpi-sub">Gemini Flash (Jan 1)</span>
+        </div>
+        <div id="kpi-tts-card" class="kpi-card">
+          <span class="kpi-label">TTS Breaking API</span>
+          <strong id="kpi-tts" class="kpi-value">0</strong>
+          <span class="kpi-sub">/v1/audio/speech</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">n8n Workflows</span>
+          <strong id="kpi-n8n" class="kpi-value">0</strong>
+          <span class="kpi-sub">Auto-patchable</span>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="findings" role="tab" aria-selected="true">1. File &amp; Line Findings (Free)</button>
+        <button class="tab" data-tab="exports" role="tab" aria-selected="false">2. Unified Diff Patch &amp; n8n Exports (Pro)</button>
+      </div>
+
+      <!-- TAB 1: FINDINGS -->
+      <div id="panel-findings" class="panel active">
+        <div class="panel-header">
+          <div>
+            <h2>Detected Model References (Sorted by Earliest Cutoff)</h2>
+            <p class="muted">Exact file path, line number, event type, cutoff date, and required migration action.</p>
+          </div>
+          <div class="btn-row">
+            <button id="btn-dl-report-md" type="button" class="btn btn-secondary btn-sm">Download Scan Report (MD)</button>
+            <button id="btn-dl-report-csv" type="button" class="btn btn-secondary btn-sm">Download CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Model / Endpoint</th>
+                <th>File : Line</th>
+                <th>Action / Replacement</th>
+              </tr>
+            </thead>
+            <tbody id="findings-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: PRO EXPORTS -->
+      <div id="panel-exports" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Automated Patch Diff, Updated n8n JSON &amp; Audit Exports</h2>
+            <p id="exports-tier-note" class="muted">Free mode previews the unified diff below. Unlock Pro ($19 one-time) to download full <code>.patch</code>, patched n8n JSON bundle &amp; compliance report.</p>
+          </div>
+        </div>
+
+        <div class="export-grid">
+          <article class="export-card">
+            <div class="export-tag">Pro &bull; Git Patch</div>
+            <h3>Unified <code>.patch</code> Diff</h3>
+            <p>Safely replaces <code>gpt-4o</code> / <code>gpt-4o-mini</code> / <code>gpt-4.1</code> / <code>gpt-4.1-mini</code> with <code>gpt-6-luna</code> across scanned text files while leaving TTS &amp; Gemini flagged for manual review.</p>
+            <button id="btn-dl-patch" type="button" class="btn btn-primary btn-sm">Download Unified .patch</button>
+          </article>
+
+          <article class="export-card">
+            <div class="export-tag">Pro &bull; n8n Workflows</div>
+            <h3>Patched n8n Workflow JSON (.zip)</h3>
+            <p>Updates deprecated OpenAI model fields inside every scanned n8n JSON workflow and bundles them into a clean ZIP ready to re-import.</p>
+            <button id="btn-dl-n8n-zip" type="button" class="btn btn-secondary btn-sm">Download Patched n8n (.zip)</button>
+          </article>
+
+          <article class="export-card">
+            <div class="export-tag">Pro &bull; Engineering Audit</div>
+            <h3>Executive Compliance Audit (JSON)</h3>
+            <p>Machine-readable JSON audit of every file, line, cutoff date, TTS breaking-change flag, and Gemini price-hike exposure for sprint planning.</p>
+            <button id="btn-dl-audit-json" type="button" class="btn btn-secondary btn-sm">Download Audit (.json)</button>
+          </article>
+        </div>
+
+        <h3 class="subhead">Unified Diff Preview</h3>
+        <pre id="patch-preview" class="code-box"></pre>
+      </div>
+    </section>
+
+    <section id="pro" class="pro-section">
+      <div class="pro-card">
+        <div class="pro-copy">
+          <span class="pill pill-accent">One-Time $19 &bull; Zero Code Leaves Your Machine</span>
+          <h2>Export Ready-to-Apply Git Patches &amp; Patched n8n Workflows Offline</h2>
+          <p>Free mode gives you unlimited folder/ZIP scanning, exact file &amp; line findings across OpenAI, Gemini, and Anthropic, and Markdown/CSV scan reports. Upgrade once for automated patches.</p>
+          <ul class="pro-list">
+            <li>Unified <code>.patch</code> diff for safe <code>gpt-4o</code> / <code>gpt-4.1</code> &rarr; <code>gpt-6-luna</code> replacements</li>
+            <li>Batch patched n8n workflow <code>.zip</code> ready to import</li>
+            <li>Structured JSON engineering audit for Jira / Linear sprint tickets</li>
+            <li>Includes standalone offline HTML bundle for air-gapped repos</li>
+          </ul>
+        </div>
+        <div class="pro-cta-box">
+          <div class="price-tag">$19 <span>one-time</span></div>
+          <a id="link-pro-pack" href="https://soldevtools.sell.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Unlock Patch &amp; Batch Pro ($19 One-Time) &rarr;</a>
+          <div class="unlock-box">
+            <label for="pro-key-input">Already purchased? Enter Pro code:</label>
+            <div class="unlock-row">
+              <input id="pro-key-input" type="text" class="input" placeholder="RETIRE-PRO-XXXX">
+              <button id="btn-unlock-pro" type="button" class="btn btn-secondary btn-sm">Unlock</button>
+            </div>
+            <div id="pro-status" class="muted small"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>RetireScan &bull; Independent offline scanner (not affiliated with OpenAI, Google, or Anthropic).</span>
+      <span>100% client-side &bull; CSP <code>connect-src 'none'</code></span>
+    </div>
+  </footer>
+
+  <script src="./assets/affiliates.js"></script>
+  <script src="./assets/retire.js"></script>
+</body>
+</html>
